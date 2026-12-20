@@ -8,6 +8,8 @@ See [AGENTS.md](AGENTS.md) for how to collaborate, the zero-cost architecture an
 
 ## 0. Understand the decision
 
+See [Business context v1.0](docs/business-context.md) for the stakeholder question, decision criteria, limitations and intended outcomes.
+
 > Simulated product manager brief — We just shipped an update. At our next triage meeting, what player feedback, if any, should we ask the team to investigate first? What makes you say that?
 
 - [x] Describe the decision in your own words. Identify what would justify investigating now, monitoring or asking for more evidence.
@@ -21,11 +23,12 @@ See [AGENTS.md](AGENTS.md) for how to collaborate, the zero-cost architecture an
 
 I want to identify the main difficulties players report after an update and help the product manager decide which to investigate first.
 
-- **Investigate immediately** when the share of all reviews reporting an issue that prevents people from playing rises sharply after an update.
+- **Investigate immediately** when credible reports describe a problem that prevents play or causes irreversible loss of progress. A sharp rise in reports adds urgency, but a low share can still justify investigation.
+- **Consider investigating next** when the share of reviews reporting a less severe issue rises sharply and no severe issue takes priority.
 - **Monitor** when the reported impact on gameplay is minor and the share of reviews reporting the issue remains stable. Reassess if that share rises or players report more serious consequences.
 - **Request more evidence** when feedback is ambiguous, for example when I can't tell whether a reviewer still experiences a problem.
 
-**Open questions** — How large a change warrants action given the review counts? Could a severe blocker warrant investigation even without a spike?
+**Open question** — For less severe issues, how large a change warrants investigation given the review counts?
 
 ### What we learned before opening Steam
 
@@ -51,7 +54,7 @@ In A, crashes became much more prominent. In B, more reviews mentioned crashes, 
 
 **Suggested checks before making a recommendation**
 
-- **Investigate now** when reports describe a blocker or a sharp rise is supported by examples of actual complaints. Even a few reports of inaccessible saves could change the priority.
+- **Check the text** before prioritizing a spike. Look for current complaints and assess their impact on gameplay.
 - **Monitor** when the reported impact is minor and the share is stable. Revisit if the share rises or players describe more serious consequences.
 - **Ask for more evidence** when the wording is ambiguous or coverage is incomplete. To assess overall reception, include positive reviews too. With 3,000 negative reviews, the recommendation rate could be 90% with 27,000 positives or 40% with 2,000 positives.
 
@@ -63,6 +66,12 @@ Add a short entry at each meaningful choice. Keep early hypotheses separate from
 
 | Question | Evidence | Alternatives | Decision and reason | Remaining uncertainty |
 |---|---|---|---|---|
+| How will we judge success? | The overview can support triage. Reviewers’ playtime alone cannot establish engagement across all players. | Judge the analysis by subsequent changes in feedback and playtime. | The analyst chose to assess whether the product manager can justify a priority and communicate a next step. Feedback and engagement are intended outcomes. | Actual impact depends on follow-up actions and further measurement. |
+| What can we conclude from a rise in crash mentions? | In a synthetic example, mentions rose while recorded crashes per 1,000 active players stayed flat. | Infer a higher crash rate from review mentions. | The analyst chose to document the lack of internal evidence and use reviews to prioritize investigation. | Incident rates and technical causes require additional evidence. |
+| How long should we compare feedback around an update? | Each 14-day period covers two weekly cycles. Review volumes remain unknown. | Seven days may overemphasize initial reactions. A month may include unrelated events. | The analyst chose 14 days per side provisionally to allow time for recurring reports while keeping the assessment timely. | Check daily counts, coverage and whether reports persist into week two. Severe reports can prompt earlier action. |
+| When should a minor issue move beyond monitoring? | In a synthetic example, complaints rose from 200 to 1,500 out of 10,000 reviews per period, up 13 percentage points. | Continue monitoring because gameplay remains possible. | The analyst would consider investigation given the sharp rise, with severe issues taking priority. | This example sets no general threshold. |
+| Can severity alone justify investigation? | In a synthetic scenario, 3 of 10,000 reviews (0.03%) reported permanent loss of progress. | Wait for more reports. | The analyst chose immediate investigation because the loss is severe and other players could be at risk. | QA still needs to verify the issue and determine who may be affected. |
+| How should playtime influence triage? | In a synthetic exercise, 20 of 100 reviews under 10 hours reported crashes (20%), compared with 80 of 1,000 over 100 hours (8%). | Give complaints different priority based on hours played. | The analyst chose to use playtime to guide investigation while judging complaints by their impact and prevalence. | These shares cannot establish crash frequency per hour or when crashes occurred. |
 | How should the portfolio describe my role? | I have 1.5 years of BI experience. | Describe a future career goal. | I chose to present my current role as a mid-level BI analyst. | This wording change leaves the technical scope unchanged. |
 | Which reviews count toward topic share? | A positive review can describe a problem and a negative one can praise a fix. | Restrict the analysis to negative reviews. | The analyst chose all reviews. This measures how often a topic appears across the full selection. | Inspect the text before interpreting mentions as complaints. |
 | Which issue should QA investigate first in the synthetic exercise? | Crash mentions rose from 25 to 120 and save-loading mentions from 0 to 8, with 500 negative reviews per period. | Investigate save loading first or request more evidence. | The analyst chose crashes because of the sharp rise and concern about gameplay disruption. | Posting a review does not establish severity. Check whether crashes recur or block progress. These figures are illustrative. |
