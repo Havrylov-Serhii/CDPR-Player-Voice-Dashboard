@@ -15,9 +15,6 @@ The analysis will help the product manager weigh how widely reviewers describe a
 1. How did review volume and the share of reviewers recommending the game change around the update?
 2. Which topics appeared in a larger share of reviews, and how many reviews account for each change?
 3. What do reviewers say actually happened? Can they continue playing or recover from the problem?
-4. Is the issue reported in a larger share of reviews within a particular playtime group, and could that help QA narrow its investigation?
-
-Use hours played at the time of review to guide follow-up. Playtime alone determines neither the priority of a complaint nor when the issue occurred.
 
 ## How to choose the next action
 
@@ -34,7 +31,7 @@ Judge the size of a change alongside the review counts in both periods. A rise i
 
 Start with English-language Steam reviews of Cyberpunk 2077 across all purchase types. Planned coverage also includes The Witcher 3, Phantom Liberty, Hearts of Stone and Blood and Wine. Assess each product separately where it has its own review feed. An expansion mentioned in a base-game review stays attributed to the base game.
 
-The initial comparison covers 14 complete UTC days before and 14 after each selected update, excluding release day. The aim is to capture recurring reports while keeping the assessment timely. Check daily review counts and coverage to see whether this window works for each product.
+Compare 14 complete UTC days before and after each update by default. If another update affecting the same product falls within either window, shorten both sides to the same number of complete days without crossing that update. Exclude all release days. Show the duration and label shortened comparisons as initial reactions only. Even a large sample over a few days cannot show whether feedback persists into the following week.
 
 Show both review counts and withhold the comparison if either period is incomplete. Credible reports of severe problems can prompt immediate investigation while the team waits for the full comparison.
 

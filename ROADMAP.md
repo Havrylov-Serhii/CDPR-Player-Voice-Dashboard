@@ -38,7 +38,7 @@ I want to identify the main difficulties players report after an update and help
 
 - I give extra weight to issues that stop people from playing. In the first exercise I chose crashes over save-loading failures because crash mentions rose sharply and crashes can interrupt play. I'd still want to know whether players could recover their saves.
 - I want to read what players actually said. A keyword helps me find a topic. Even in a negative review, “They fixed the crashes, but the AI is still terrible” is a crash mention with no current crash complaint.
-- I want to compare players by hours played at the time of review. We still need to check whether that field is available and how often it's missing. Hours played alone can't tell us when a problem started.
+- I initially considered comparing groups by playtime. For now, keep hours played at review as a data column only. We still need to check whether that field is available and how often it's missing. Hours played alone can't tell us when a problem started.
 
 **Why I need both counts and shares**
 
@@ -58,7 +58,7 @@ In A, crashes became much more prominent. In B, more reviews mentioned crashes, 
 - **Monitor** when the reported impact is minor and the share is stable. Revisit if the share rises or players describe more serious consequences.
 - **Ask for more evidence** when the wording is ambiguous or coverage is incomplete. To assess overall reception, include positive reviews too. With 3,000 negative reviews, the recommendation rate could be 90% with 27,000 positives or 40% with 2,000 positives.
 
-**Next question for real Cyberpunk 2077 reviews** — Can we distinguish a current crash complaint from praise for a fix, a denial or an unclear mention? Read positive and negative examples together, check playtime at review and record uncertain cases before choosing rules or playtime bands.
+**Next question for real Cyberpunk 2077 reviews** — Can we distinguish a current crash complaint from praise for a fix, a denial or an unclear mention? Read positive and negative examples together, check playtime at review and record uncertain cases before choosing topic rules.
 
 ### Decision notes
 
@@ -66,12 +66,14 @@ Add a short entry at each meaningful choice. Keep early hypotheses separate from
 
 | Question | Evidence | Alternatives | Decision and reason | Remaining uncertainty |
 |---|---|---|---|---|
+| What if a nearby patch limits the comparison? | In a synthetic scenario, 5,000 reviews arrived in four complete days before the next patch. | Suppress comparisons under a week or show them without a warning. | The analyst chose equal windows and a warning that the short comparison shows initial reactions only. | Review volume cannot establish persistence. Check actual patch spacing and counts on both sides. |
+| Should playtime appear in the report? | No current triage decision requires playtime groups. | Show recommendation rate or topic share by playtime. | The analyst chose to keep playtime at review as a column only and defer dashboard use. | Revisit if a specific investigation needs it. |
 | How will we judge success? | The overview can support triage. Reviewers’ playtime alone cannot establish engagement across all players. | Judge the analysis by subsequent changes in feedback and playtime. | The analyst chose to assess whether the product manager can justify a priority and communicate a next step. Feedback and engagement are intended outcomes. | Actual impact depends on follow-up actions and further measurement. |
 | What can we conclude from a rise in crash mentions? | In a synthetic example, mentions rose while recorded crashes per 1,000 active players stayed flat. | Infer a higher crash rate from review mentions. | The analyst chose to document the lack of internal evidence and use reviews to prioritize investigation. | Incident rates and technical causes require additional evidence. |
 | How long should we compare feedback around an update? | Each 14-day period covers two weekly cycles. Review volumes remain unknown. | Seven days may overemphasize initial reactions. A month may include unrelated events. | The analyst chose 14 days per side provisionally to allow time for recurring reports while keeping the assessment timely. | Check daily counts, coverage and whether reports persist into week two. Severe reports can prompt earlier action. |
 | When should a minor issue move beyond monitoring? | In a synthetic example, complaints rose from 200 to 1,500 out of 10,000 reviews per period, up 13 percentage points. | Continue monitoring because gameplay remains possible. | The analyst would consider investigation given the sharp rise, with severe issues taking priority. | This example sets no general threshold. |
 | Can severity alone justify investigation? | In a synthetic scenario, 3 of 10,000 reviews (0.03%) reported permanent loss of progress. | Wait for more reports. | The analyst chose immediate investigation because the loss is severe and other players could be at risk. | QA still needs to verify the issue and determine who may be affected. |
-| How should playtime influence triage? | In a synthetic exercise, 20 of 100 reviews under 10 hours reported crashes (20%), compared with 80 of 1,000 over 100 hours (8%). | Give complaints different priority based on hours played. | The analyst chose to use playtime to guide investigation while judging complaints by their impact and prevalence. | These shares cannot establish crash frequency per hour or when crashes occurred. |
+| How should playtime influence triage? | In a synthetic exercise, 20 of 100 reviews under 10 hours reported crashes (20%), compared with 80 of 1,000 over 100 hours (8%). | Give complaints different priority based on hours played. | The analyst initially considered using playtime to guide investigation while judging complaints by their impact and prevalence. | These shares cannot establish crash frequency per hour or when crashes occurred. |
 | How should the portfolio describe my role? | I have 1.5 years of BI experience. | Describe a future career goal. | I chose to present my current role as a mid-level BI analyst. | This wording change leaves the technical scope unchanged. |
 | Which reviews count toward topic share? | A positive review can describe a problem and a negative one can praise a fix. | Restrict the analysis to negative reviews. | The analyst chose all reviews. This measures how often a topic appears across the full selection. | Inspect the text before interpreting mentions as complaints. |
 | Which issue should QA investigate first in the synthetic exercise? | Crash mentions rose from 25 to 120 and save-loading mentions from 0 to 8, with 500 negative reviews per period. | Investigate save loading first or request more evidence. | The analyst chose crashes because of the sharp rise and concern about gameplay disruption. | Posting a review does not establish severity. Check whether crashes recur or block progress. These figures are illustrative. |
@@ -111,7 +113,7 @@ Start with Cyberpunk 2077, then repeat the same workflow for The Witcher 3 and e
 ## 3. Choose a patch and validate coverage
 
 - [ ] Inspect daily counts and import logs for gaps. Record game ID, patch name, release date and official notes URL in a small CSV.
-- [ ] Compare days −14 through −1 with +1 through +14 in UTC. Exclude release day and partial days. Extend the import or select another patch if coverage falls short.
+- [ ] Use 14 complete UTC days per side by default. Shorten both sides equally to fit between adjacent updates affecting the product, excluding all release days. Test a four-day window and suppress comparisons with zero usable days or missing coverage.
 - [ ] Check for missing IDs, invalid timestamps and duplicate current rows. Calculate both sample sizes and recommendation rates independently in SQL.
 
 **Done when** one patch has two complete windows and a test with missing coverage suppresses the comparison.
@@ -143,18 +145,17 @@ Use one overview shared by both games and their DLCs. The only optional second p
 | Position | Content and interaction |
 |---|---|
 | Header | Player Voice · Steam Review Intelligence. One grouped product picker and a date range. Default to the last 90 complete UTC days when available. Display actual coverage. |
-| KPI row | Total reviews, recommendation rate, negative reviews and median known hours at review. Compare counts in percent and rate in percentage points against the preceding equal-length period. Label the baseline once. Omit changes for incomplete periods or undefined denominators. |
+| KPI row | Total reviews, recommendation rate and negative reviews. Compare counts in percent and rate in percentage points against the preceding equal-length period. Label the baseline once. Omit changes for incomplete periods or undefined denominators. |
 | Middle left, two thirds | Daily recommendation rate line and review volume columns with labeled axes. Mark the selected patch. Show counts in tooltips and leave the rate blank on days without reviews. |
 | Middle right | Rank topics by share of all distinct reviews mentioning each topic in the selected range. Show counts and explain overlap. Include the patch-window change in share in the tooltip when available. |
-| Bottom left | Recommendation rate by hours at review. Use under 2, 2 to under 10, 10 to under 50, 50+ and unknown. Show sample sizes. |
-| Bottom right | Local patch picker for the selected product and range. Show 14 complete days on either side, excluding release day, with rates, counts and percentage-point change. If either window falls outside the range or lacks coverage, explain why the comparison is unavailable. |
+| Bottom | Local patch picker for the selected product and range. Show days per side (up to 14), rates, counts and percentage-point change. Flag shortened windows as initial reactions only. If either window falls outside the range or lacks coverage, explain why the comparison is unavailable. |
 | Footer | Last refresh in UTC, language and purchase scope. Enable View review details after a topic selection if drill-through is implemented. |
 
-- [ ] Keep overall KPIs stable on topic selection. Pass product, dates, playtime filters and topic to details. Test that the distinct review count matches the topic bar and Back restores the overview.
-- [ ] Show date, playtime, recommendation and feedback only. Exclude Steam IDs and personal details. Use cleared excerpts or labeled synthetic examples for public materials.
-- [ ] Export FactReviews, BridgeReviewTopic, topic, date, game, language and playtime band dimensions, plus a disconnected patch selector.
-- [ ] Show review count, recommendation rate, negative count, median known hours, coverage, filters and refresh time.
-- [ ] Plot daily recommendation rate and volume with a patch marker. Show both sample sizes, the change in percentage points, topic mention shares across all reviews and rates by playtime band.
+- [ ] Keep overall KPIs stable on topic selection. Pass product, dates and topic to details. Test that the distinct review count matches the topic bar and Back restores the overview.
+- [ ] Show date, recommendation and feedback only. Exclude Steam IDs and personal details. Use cleared excerpts or labeled synthetic examples for public materials.
+- [ ] Export FactReviews, BridgeReviewTopic, topic, date, game and language dimensions, plus a disconnected patch selector.
+- [ ] Show review count, recommendation rate, negative count, coverage, filters and refresh time.
+- [ ] Plot daily recommendation rate and volume with a patch marker. Show both sample sizes, the change in percentage points and topic mention shares across all reviews.
 
 **Done when** DAX agrees with the SQL checks, including under filters, and incomplete comparisons remain hidden.
 
