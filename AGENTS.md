@@ -41,18 +41,18 @@ Only the developer edits implementation files among subagents. The mentor reconc
 - Collect English reviews across purchase types from the [Steam reviews endpoint](https://partner.steamgames.com/doc/store/getreviews) with Python. Use cursor pagination, retry temporary failures with backoff, log runs and checkpoint per app only after successful loads. Backfill by creation time and capture later edits by update time.
 - Keep original JSON private. In DuckDB SQL, separate raw, staging and reporting data. Preserve observed versions and report one current row per review ID. Standardize times to UTC and convert minutes to hours. Missing playtime stays unknown. Test replay, recovery, edits and key integrity.
 - Export curated CSVs to a parameterized local folder. Use Power Query with explicit types, including text IDs, and Power BI Desktop Import. Put stable transformations in SQL and filter-dependent measures in DAX.
-- Model FactReviews with date, product, language and playtime band dimensions. Connect a topic dimension through BridgeReviewTopic with unique review–topic pairs. Keep the patch selector disconnected. Verify totals against SQL.
+- Model FactReviews with date, product and language dimensions. Retain playtime at review in hours as a nullable FactReviews column for future analysis. Leave it out of the current report, including filters and drill-through. Connect a topic dimension through BridgeReviewTopic with unique review–topic pairs. Keep the patch selector disconnected. Verify totals against SQL.
 
 ## Analytical rules
 
 - Recommendation rate is positive reviews divided by all reviews in the selection. Compare KPI changes with the preceding equal-length period. Report rate differences in percentage points. Suppress undefined or incomplete comparisons.
-- Choose patches from official notes after checking coverage. Maintain a CSV with app ID, patch name, release date and source URL. Compare 14 complete UTC days before and after each patch, excluding release day. Show both sample sizes. Favor complete windows over a target row count. Never invent a pre-launch baseline for DLC.
+- Choose patches from official notes after checking coverage. Maintain a CSV with app ID, patch name, release date and source URL. Compare 14 complete UTC days per side by default. Shorten both windows equally when adjacent updates affect the same product. Exclude all release days. Show duration and both sample sizes. Label shortened comparisons as initial reactions only. Never shorten to hide missing coverage or invent a pre-launch baseline for DLC.
 - Use transparent multi-label keyword rules. Review samples of matches and misses. Topic mention share is distinct reviews mentioning a topic divided by all distinct reviews in the selection. Include positive and negative reviews in both counts. Ignore topic filters in the denominator and include untagged reviews. Shares can exceed 100% in total. A mention alone does not establish sentiment.
 - Steam reviewers self-select. Edits may reflect later opinions. Describe changes around updates without claiming causation.
 
 ## Deliverable and evidence
 
-- Build **one Power BI overview** shared across products. Test the proposed KPIs, trend, topics, playtime segments and patch comparison against the business question. The only optional extra page is hidden review drill-through.
+- Build **one Power BI overview** shared across products. Test the proposed KPIs, trend, topics and patch comparison against the business question. The only optional extra page is hidden review drill-through.
 - Benchmark a correct wide-table baseline against the star schema using identical data, filters and visuals. Measure model size, refresh time and query performance. Report regressions and untested assumptions honestly.
 - Document BI standards, decisions, lineage, measures, reproducible setup and studio-scale limitations. Package a short case study, screenshots and a four-minute walkthrough.
 - Keep raw data, identifiers, populated reports and sensitive traces out of Git. Check sharing rights before public use. Use clearly labeled synthetic examples where rights are uncertain.
